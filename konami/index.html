@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Cheat Code</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:17px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.pad{display:grid;grid-template-columns:repeat(3,40px) 1fr 44px 44px;grid-auto-rows:44px;gap:4px;padding:10px 12px;align-items:center}
+.pad button{height:36px;border:0;border-radius:4px;background:#333;color:#fff;font:bold 15px monospace;cursor:pointer}
+.pad .r{border-radius:50%;height:44px;background:#c62828}.pad .s{height:16px;font-size:9px;border-radius:8px;background:#777}
+#ti{width:256px;max-width:100%;vertical-align:top;image-rendering:pixelated}
+#scr{min-height:220px;padding-bottom:10px;background:#000 radial-gradient(#fff 1px,transparent 1px) 0 0/37px 41px;color:#fff;font:bold 14px "Courier New",monospace;text-align:center;padding-top:22px}
+#scr h1{margin:0 0 4px;font-size:34px;line-height:1;letter-spacing:3px;background:linear-gradient(#fff59d,#ff9800 55%,#d32f2f);-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-8deg)}
+#scr p{margin:4px}.bl{animation:b 1s steps(1) infinite;color:#ffeb3b}@keyframes b{50%{opacity:0}}
+.menu{display:inline-block;text-align:left;margin:14px 0 8px}.menu.off{opacity:.35}#sl{letter-spacing:2px;color:#8bc34a;min-height:1.2em}
+</style></head><body>
+<div class="c"><div class="h">Human verification<b>Enter the Konami code for a 2 player game of 1988's Contra on the NES.</b></div>
+<div id="scr"><img id="ti" src="title.png" alt="Contra title screen" hidden onload="this.hidden=0;document.getElementById('fb').hidden=1;document.getElementById('cr').hidden=0" onerror="this.remove()">
+<p id="cr" hidden style="font-size:10px;color:#aaa">Contra © Konami</p><div id="fb"><h1>NOT A<br>ROBOT</h1><p style="font-size:11px">© 19XX notCAPTCHA</p></div><div class="menu off" id="mn"></div><p id="sl"></p><p class="bl" id="st">ENTER CODE</p></div>
+<div class="pad"><span></span><button data-k="U">↑</button><span></span><span></span><span></span><span></span>
+<button data-k="L">←</button><span></span><button data-k="R">→</button><span></span><button class="r" data-k="B">B</button><button class="r" data-k="A">A</button>
+<span></span><button data-k="D">↓</button><span></span><button class="s" data-k="E">SELECT</button><button class="s" data-k="S" style="grid-column:span 2">START</button></div>
+<div class="m" id="m"></div><div class="f"><small>notCAPTCHA</small><small>arrows · B · A · Enter</small></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;parent!==window&&parent.postMessage({notCaptcha:'konami',human:true,players:2},'*')};
+const C="UUDDLRLRBA",K={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',b:'B',B:'B',a:'A',A:'A',Enter:'S',' ':'E'},Y={U:'↑',D:'↓',L:'←',R:'→',B:'B',A:'A'};
+let x='',menu=0,sel=0,done=0;
+function draw(){$('mn').innerHTML=['1 PLAYER','2 PLAYERS'].map((s,i)=>(i==sel?'▶ ':'&nbsp; ')+s).join('<br>')}draw();
+function press(k){
+  if(done)return;
+  if(menu){if('UDE'.includes(k)){sel^=1;draw()}
+    else if(k=='S'){if(!sel)return say('1 player? We said 2 players. Robots play alone.');done=1;$('st').textContent='2 HUMANS VERIFIED';pass('Two humans verified. 30 lives each. Please share the couch.')}return}
+  if(!Y[k])return;x+=k;
+  if(!C.startsWith(x)){x='';say('Nope. Try again.')}else say('');
+  $('sl').textContent=[...x].map(c=>Y[c]).join('');
+  if(x==C){menu=1;$('mn').className='menu';$('st').textContent='PRESS START';say('')}}
+document.addEventListener('keydown',e=>{const k=K[e.key];if(k){e.preventDefault();press(k)}});
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>press(b.dataset.k));
+</script></body></html>

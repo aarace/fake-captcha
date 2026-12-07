@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Vibe Check</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:24px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.v{background:#4a90e2;color:#fff;border:0;border-radius:2px;padding:10px 20px;font-weight:bold;cursor:pointer}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 8px 0}
+.g button{aspect-ratio:1;border:0;font-size:44px;cursor:pointer;background:var(--b);transition:transform .1s}
+.g .on{transform:scale(.85);outline:3px solid #4a90e2}
+</style></head><body>
+<div class="c"><div class="h">Select all squares with<b>vibes</b>If there are none, you have bigger problems.</div>
+<div class="g" id="g"></div><div class="m" id="m"></div>
+<div class="f"><small>notCAPTCHA</small><button class="v" id="v">VERIFY</button></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;$('v').disabled=1;parent!==window&&parent.postMessage({notCaptcha:'vibes',human:true},'*')};
+const E="🌅 🧦 🪴 🦆 📼 🛼 🍄 🌮 🧊 🪩 🐸 🛸 🍑 🎷 🦩 🧃 🌵 🦕".split(' ');
+function deal(){$('g').innerHTML='';E.sort(()=>Math.random()-.5).slice(0,9).forEach(e=>{const b=document.createElement('button');b.textContent=e;b.style.setProperty('--b',`hsl(${Math.random()*360|0} 70% 85%)`);b.onclick=()=>b.classList.toggle('on');$('g').append(b)})}
+deal();
+$('v').onclick=()=>{const n=$('g').querySelectorAll('.on').length;
+  if([2,3,5,7].includes(n))return pass('Vibes confirmed. Welcome, human.');
+  say(!n?'Nothing has vibes? Bleak.':n==9?'Everything has vibes? Suspicious.':'Those vibes are off. Please try again.');deal()};
+</script></body></html>

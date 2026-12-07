@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: silly fake captchas</title><style>
+body{margin:0;padding:24px;font:15px/1.5 Roboto,Arial,sans-serif;color:#222;background:#f4f6f8}h1{margin:0}
+.w{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}figure{margin:0;background:#fff;border-radius:6px;padding:8px;box-shadow:0 1px 4px #0001}
+iframe{display:block;width:340px;height:600px;border:0}figcaption{padding:4px 8px}code{background:#eef;padding:2px 5px;border-radius:3px}
+#log{font-family:monospace;color:#188038}
+</style></head><body>
+<h1>notCAPTCHA</h1><p>Silly fake captchas. Each folder is a single self-contained page. Embed one with
+<code>&lt;iframe src=".../vibes/" width="340" height="540"&gt;</code>; it posts <code>{notCaptcha, human}</code> to the parent when solved.</p>
+<p id="log"></p><div class="w" id="w"></div>
+<script>
+for(const [d,t] of [['konami','Cheat code'],['emoji','Emoji only'],['vibes','Select all squares with vibes'],['buses','Endless buses'],['slider','Always slightly off'],['childhood','Childhood in 3 words'],['robots','Reverse CAPTCHA']])
+  document.getElementById('w').insertAdjacentHTML('beforeend',`<figure><iframe src="${d}/" title="${t}" onload="fit(this)"></iframe><figcaption><a href="${d}/">${d}/</a>: ${t}</figcaption></figure>`);
+function fit(f){const c=f.contentDocument.querySelector('.c');new ResizeObserver(()=>f.style.height=c.offsetHeight+24+'px').observe(c)}
+addEventListener('message',e=>e.data?.notCaptcha&&(document.getElementById('log').textContent+=`✔ ${e.data.notCaptcha} → ${JSON.stringify(e.data)}  `));
+</script></body></html>

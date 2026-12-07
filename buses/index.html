@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Buses</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:24px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.v{background:#4a90e2;color:#fff;border:0;border-radius:2px;padding:10px 20px;font-weight:bold;cursor:pointer}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 8px 0}
+.g button{aspect-ratio:1;border:0;font-size:44px;cursor:pointer;background:#dfe6ec;transition:opacity .4s}
+.g .x{opacity:0}a{color:#999;font-size:12px;cursor:pointer}
+</style></head><body>
+<div class="c"><div class="h">Select all images with a<b>bus</b>Click NEXT when there are none left. <span id="pg"></span></div>
+<div class="g" id="g"></div><div class="m" id="m"></div>
+<div class="f"><small>notCAPTCHA · <a id="q">I give up</a></small><button class="v" id="v">NEXT</button></div></div>
+<script>
+const $=id=>document.getElementById(id),
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;$('v').disabled=1;parent!==window&&parent.postMessage({notCaptcha:'buses',human:true},'*')};
+const V="🚌 🚍 🚎 🚗 🚕 🚙 🚐 🚑 🚒 🚓 🚚 🚛 🚜 🛵 🚲 🛺 🚂 🚋".split(' '),r=()=>V[Math.random()*V.length|0];let n=0;
+function page(){n++;$('pg').textContent=`(Page ${n} of ${Math.max(40,n+37)})`;$('g').innerHTML='';
+  for(let i=0;i<9;i++){const b=document.createElement('button');b.textContent=r();$('g').append(b);
+    b.onclick=()=>{if(b.classList.contains('x'))return;b.classList.add('x');setTimeout(()=>{b.textContent=r();b.classList.remove('x')},700)}}}
+page();$('v').onclick=page;
+$('q').onclick=()=>pass('Giving up is the most human thing there is. Verified.');
+</script></body></html>

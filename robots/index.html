@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Reverse</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#37474f;color:#fff;padding:14px 16px}.h b{display:block;font-size:19px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.v{background:#37474f;color:#fff;border:0;border-radius:2px;padding:10px 20px;font-weight:bold;cursor:pointer}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.q{display:flex;justify-content:space-between;align-items:baseline;padding:14px 12px 4px;font:20px monospace}#c{font-size:14px}
+form{padding:0 12px}input{width:100%;padding:10px;font:16px monospace;border:1px solid #ccc;border-radius:2px}
+</style></head><body>
+<div class="c"><div class="h">Reverse CAPTCHA<b>Prove you are a robot. Answer within 0.200s.</b></div>
+<div class="q"><span id="pq">Press START</span><span id="c">0.000s</span></div>
+<form id="fm"><input id="i" autocomplete="off" placeholder="answer, then Enter"></form><div class="m" id="m"></div>
+<div class="f"><small>notCAPTCHA</small><button class="v" id="v">START</button></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;$('v').disabled=$('i').disabled=1;parent!==window&&parent.postMessage({notCaptcha:'robots',human:false},'*')};
+const P=[["∫₀^π sin(x) dx","2"],["√1764","42"],["17 × 23","391"],["2¹⁶","65536"],["0.1 + 0.2","0.30000000000000004"],["0x2A in decimal","42"],["7! / 5!","42"]];
+let t0,raf,cur;
+function next(){cur=P[Math.random()*P.length|0];$('pq').textContent=cur[0];$('i').value='';$('i').focus();say('');t0=performance.now();cancelAnimationFrame(raf);
+  (function tick(){const ms=performance.now()-t0;$('c').textContent=(ms/1000).toFixed(3)+'s';$('c').style.color=ms>200?'#d93025':'#188038';raf=requestAnimationFrame(tick)})()}
+$('v').onclick=next;
+$('fm').onsubmit=e=>{e.preventDefault();if(!cur)return;const ms=performance.now()-t0;cancelAnimationFrame(raf);
+  if($('i').value.trim()!=cur[1])say('Wrong. Even a calculator is ashamed of you.');
+  else if(ms>200)say(`Correct, but ${(ms/1000).toFixed(2)}s. Human reflexes detected. Denied.`);
+  else return pass('Welcome, fellow machine. 🤖');
+  $('v').textContent='RETRY'};
+</script></body></html>
