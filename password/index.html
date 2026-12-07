@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Password Rules</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:19px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.v{background:#4a90e2;color:#fff;border:0;border-radius:2px;padding:10px 20px;font-weight:bold;cursor:pointer}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+form{padding:12px 12px 0}input{width:100%;padding:10px;font:16px monospace;border:1px solid #ccc;border-radius:2px}
+ul{list-style:none;margin:8px 12px 0;padding:0;font-size:13px}li{padding:2px 0;color:#d93025}li::before{content:'✗ '}li.y{color:#188038}li.y::before{content:'✓ '}
+</style></head><body>
+<div class="c"><div class="h">Prove you're human<b>Type "I am human".</b>Some requirements apply.</div>
+<form id="fm"><input id="i" autocomplete="off" spellcheck="false" placeholder="I am human"></form><ul id="r"></ul><div class="m" id="m"></div>
+<div class="f"><small>notCAPTCHA</small><button class="v" id="v" form="fm">VERIFY</button></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;$('v').disabled=$('i').disabled=1;parent!==window&&parent.postMessage({notCaptcha:'password',human:true},'*')};
+const pr=n=>n>1&&[...Array(n).keys()].slice(2).every(k=>n%k),veg=/[🥕🥦🥬🌽🥒🫑🥔🧅🧄🍆🫛🫚]/u,
+R=[["Must contain \"I am human\"",s=>s.includes('I am human')],
+["Must include a number",s=>/\d/.test(s)],
+["Digits must add up to 13",s=>[...s.matchAll(/\d/g)].reduce((a,d)=>a+ +d[0],0)==13],
+["Must include a vegetable emoji",s=>veg.test(s)],
+["No tomatoes. A tomato is a fruit.",s=>!s.includes('🍅')],
+["Must not contain the letter E",s=>!/e/i.test(s)],
+["Total length must be a prime number",s=>pr([...s].length)]];
+function chk(){const s=$('i').value;let ok=1;$('r').innerHTML='';R.forEach(([t,f])=>{const y=f(s);ok&=y;const l=document.createElement('li');l.textContent=t;y&&(l.className='y');$('r').append(l)});return ok}
+$('i').oninput=()=>{chk();say('')};chk();
+$('fm').onsubmit=e=>{e.preventDefault();chk()?pass('Password accepted. Please do not forget it.'):say('Password does not meet requirements.')};
+</script></body></html>

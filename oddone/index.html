@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Odd One Out</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:24px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.v{background:#4a90e2;color:#fff;border:0;border-radius:2px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 8px 0}
+.g button{aspect-ratio:1;border:0;font-size:44px;cursor:pointer;background:#eef2f6}.g button:active{transform:scale(.9)}
+</style></head><body>
+<div class="c"><div class="h">Select the<b>odd one out</b>Take your time. Look closely.</div>
+<div class="g" id="g"></div><div class="m" id="m"></div>
+<div class="f"><small>notCAPTCHA</small><button class="v" id="v">THERE ISN'T ONE</button></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;$('v').disabled=1;parent!==window&&parent.postMessage({notCaptcha:'oddone',human:true},'*')};
+const S="🐑 🍌 🦆 🥔 🧱 🐧 🍪 🪨".split(' '),N=["Nope. That one's perfectly normal.","Incorrect. That's the most average one.","Interesting choice. Wrong, but interesting.","That one is offended you'd think that.","Close! (Not close.)"];let r=0;
+function deal(){const e=S[r++%S.length];$('g').innerHTML='';for(let i=0;i<9;i++){const b=document.createElement('button');b.textContent=e;b.onclick=()=>{say(N[Math.random()*N.length|0]);deal()};$('g').append(b)}}
+deal();$('v').onclick=()=>r<3?say('Are you sure? Look again.'):pass("Correct. You are the odd one out. Welcome, human.");
+</script></body></html>

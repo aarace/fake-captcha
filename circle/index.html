@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Draw a Circle</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:24px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+canvas{display:block;margin:8px auto 0;background:#f7f9fb;border:1px dashed #ccc;touch-action:none;cursor:crosshair}
+#sc{font:bold 13px monospace;color:#555}
+</style></head><body>
+<div class="c"><div class="h">Prove you're human<b>Draw a circle.</b>One stroke. No pressure.</div>
+<canvas id="cv" width="296" height="220"></canvas><div class="m" id="m"></div>
+<div class="f"><small>notCAPTCHA</small><span id="sc">roundness: —</span></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;done=1;parent!==window&&parent.postMessage({notCaptcha:'circle',human:true},'*')};
+const cv=$('cv'),x=cv.getContext('2d');let p=[],down=0,done=0;x.lineWidth=3;x.lineCap=x.lineJoin='round';x.strokeStyle='#4a90e2';
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{if(done)return;down=1;cv.setPointerCapture(e.pointerId);p=[pt(e)];x.clearRect(0,0,cv.width,cv.height);x.beginPath();x.moveTo(...p[0])};
+cv.onpointermove=e=>{if(!down)return;const q=pt(e);p.push(q);x.lineTo(...q);x.stroke()};
+cv.onpointerup=()=>{if(!down)return;down=0;
+  const n=p.length,cx=p.reduce((s,q)=>s+q[0],0)/n,cy=p.reduce((s,q)=>s+q[1],0)/n,d=p.map(q=>Math.hypot(q[0]-cx,q[1]-cy)),m=d.reduce((a,b)=>a+b,0)/n,
+  sd=Math.sqrt(d.reduce((s,v)=>s+(v-m)**2,0)/n);let turn=0;
+  for(let i=1;i<n;i++){let a=Math.atan2(p[i][1]-cy,p[i][0]-cx)-Math.atan2(p[i-1][1]-cy,p[i-1][0]-cx);turn+=a-2*Math.PI*Math.round(a/(2*Math.PI))}
+  if(n<15||m<25)return say('Bigger, please. We need to see it.');
+  if(Math.abs(turn)<1.75*Math.PI)return say("That's an arc. Finish the circle.");
+  const s=Math.max(0,100-sd/m*300);$('sc').textContent=`roundness: ${s.toFixed(1)}%`;
+  if(s>=96)say('Too perfect. Only robots draw like that.');
+  else if(s<60)say(`That's not a circle. That's a ${['potato','cloud','bean','lake'][Math.random()*4|0]}.`);
+  else pass('Beautifully imperfect. Definitely human.')};
+</script></body></html>

@@ -5,10 +5,10 @@
 .f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
 .v{background:#4a90e2;color:#fff;border:0;border-radius:2px;padding:10px 20px;font-weight:bold;cursor:pointer}
 .m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
-form{padding:12px 12px 0}input{width:100%;padding:10px;font-size:22px;border:1px solid #ccc;border-radius:2px}
+form{padding:12px 12px 0}input{width:100%;padding:10px;font-size:22px;}input::placeholder{font-size:14px}input{border:1px solid #ccc;border-radius:2px}
 </style></head><body>
-<div class="c"><div class="h">Using only emojis, describe:<b>Being an American adult male on the verge of tears after an emotional movie, but you're with your dudes, so you can't look weak.</b></div>
-<form id="fm"><input id="i" autocomplete="off" placeholder="🙂"></form><div class="m" id="m"></div>
+<div class="c"><div class="h">Using only emojis, describe:<b>Being an American adult male on the verge of tears after an emotional movie, but you're with your bros, so you can't look weak.</b></div>
+<form id="fm"><input id="i" autocomplete="off" placeholder="emojis only, no words"></form><div class="m" id="m"></div>
 <div class="f"><small>notCAPTCHA</small><button class="v" id="v" form="fm">VERIFY</button></div></div>
 <script>
 const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
@@ -17,7 +17,7 @@ const has=(s,l)=>[...l].some(e=>s.includes(e));
 $('fm').onsubmit=e=>{e.preventDefault();const s=$('i').value.trim();
   if(!s)return say('Silence is valid. But not here.');
   if(/[\p{L}\p{N}]/u.test(s.replace(/[0-9#*]️?⃣/g,'')) || !/\p{Extended_Pictographic}/u.test(s))return say('Emojis only. Words are for people who cry.');
-  if(has(s,'😭😢🥺💧'))return say('Too much. The dudes saw. Access denied.');
+  if(has(s,'😭😢🥺💧'))return say('Too much. The bros saw. Access denied.');
   if(has(s,'😐🫡🥲🤧💪🍺🏈🫠🙄👀😤🧢😶'))return pass('Stoic. Damp. Unmistakably human.');
   say("We're not feeling it. Which is exactly the problem.")};
 </script></body></html>
