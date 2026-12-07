@@ -8,8 +8,8 @@ iframe{display:block;width:340px;height:600px;border:0}figcaption{padding:4px 8p
 <code>&lt;iframe src=".../vibes/" width="340" height="540"&gt;</code>; it posts <code>{notCaptcha, human}</code> to the parent when solved.</p>
 <p id="log"></p><div class="w" id="w"></div>
 <script>
-for(const [d,t] of [['konami','Cheat code'],['emoji','Emoji only'],['password','Password rules'],['childhood','Childhood in 3 words'],['circle','Draw a circle'],['oddone','Odd one out'],['vibes','Select all squares with vibes'],['buses','Endless buses'],['robots','Reverse CAPTCHA']])
-  document.getElementById('w').insertAdjacentHTML('beforeend',`<figure><iframe src="${d}/" title="${t}" onload="fit(this)"></iframe><figcaption><a href="${d}/">${d}/</a>: ${t}</figcaption></figure>`);
+for(const [d,t] of [['konami','Cheat code'],['emoji','Emoji only'],['password','Password rules'],['childhood','Childhood in 3 words'],['circle','Draw a circle'],['oddone','Odd one out'],['blow','Blow out the candles'],['cartridge','Make the game work'],['cassette','Rewind with a pencil'],['dialup','Dial-up'],['rotary','Rotary phone'],['vcr','Set the VCR clock'],['vibes','Select all squares with vibes'],['buses','Endless buses'],['robots','Reverse CAPTCHA']])
+  document.getElementById('w').insertAdjacentHTML('beforeend',`<figure><iframe src="${d}/" title="${t}" allow="microphone" onload="fit(this)"></iframe><figcaption><a href="${d}/">${d}/</a>: ${t}</figcaption></figure>`);
 function fit(f){const c=f.contentDocument.querySelector('.c');new ResizeObserver(()=>f.style.height=c.offsetHeight+24+'px').observe(c)}
 addEventListener('message',e=>e.data?.notCaptcha&&(document.getElementById('log').textContent+=`✔ ${e.data.notCaptcha} → ${JSON.stringify(e.data)}  `));
 </script></body></html>

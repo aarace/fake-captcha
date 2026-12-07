@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Game</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:22px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.tv{width:272px;margin:12px auto 0;background:#6d4c41;border-radius:10px;padding:12px;box-shadow:inset 0 0 0 3px #5d4037}
+canvas{display:block;width:100%;background:#000;border-radius:16px/12px;image-rendering:pixelated}
+.cn{position:relative;width:240px;height:70px;margin:52px auto 12px}
+#cg{position:absolute;left:66px;top:-40px;width:108px;height:74px;background:#8a8a8a;border-radius:4px 4px 0 0;cursor:pointer;transition:top .3s;box-shadow:inset 0 -4px #6f6f6f}
+#cg.out{top:-70px}#cg span{position:absolute;inset:6px 10px 30px;background:linear-gradient(#ffca28,#ef6c00);border-radius:2px;font:bold 10px monospace;color:#3e2723;padding:3px;text-align:center}
+#cg i{position:absolute;color:#5d4037;font-style:normal;transition:opacity .3s}
+.fc{position:absolute;inset:0;background:#c4c4c4;border-radius:4px;box-shadow:inset 0 -6px #9e9e9e;display:flex;align-items:flex-end;gap:8px;padding:0 10px 14px}
+.fc::before{content:'';position:absolute;left:60px;top:6px;width:120px;height:8px;background:#222;border-radius:2px}
+.fc button{border:0;border-radius:3px;background:#333;color:#ddd;font:bold 9px sans-serif;padding:5px 8px;cursor:pointer}.fc .led{width:8px;height:8px;border-radius:50%;background:#400;margin-bottom:4px}.fc .led.on{background:#f22;box-shadow:0 0 6px #f22}
+</style></head><body>
+<div class="c"><div class="h">Prove you're human<b>Make the game work.</b>It worked yesterday.</div>
+<div class="tv"><canvas id="cv" width="128" height="96"></canvas></div>
+<div class="cn"><div id="cg"><span>ADVENTURE<br>QUEST III</span></div><div class="fc"><i class="led" id="led"></i><button id="pw">POWER</button><button id="rs">RESET</button><button id="ej" style="margin-left:auto">EJECT</button></div></div>
+<div class="m" id="m"></div><div class="f"><small>notCAPTCHA</small><small>&nbsp;</small></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;done=1;stopMic();parent!==window&&parent.postMessage({notCaptcha:'cartridge',human:true},'*')};
+const x=$('cv').getContext('2d'),cg=$('cg');let on=0,ins=1,blown=0,done=0,gl,stream,ac,raf;
+const D=[...Array(9)].map(()=>{const i=document.createElement('i');i.textContent='·';i.style.left=10+Math.random()*88+'px';i.style.top=48+Math.random()*20+'px';cg.append(i);return i});
+function blank(){clearInterval(gl);x.fillStyle='#000';x.fillRect(0,0,128,96)}
+function glitch(){clearInterval(gl);const f=()=>{x.fillStyle='#000';x.fillRect(0,0,128,96);for(let k=0;k<70;k++){x.fillStyle=`hsl(${Math.random()*360} 80% ${30+Math.random()*40}%)`;const y=Math.random()*12|0;x.fillRect((Math.random()*16|0)*8,y*8,8,8)}
+  x.fillStyle='#fff';x.font='8px monospace';x.fillText('A#%X!@ Q?ST',20+Math.random()*4,60)};f();gl=setInterval(f,180)}
+function work(){clearInterval(gl);const g=x.createLinearGradient(0,0,0,96);g.addColorStop(0,'#311b92');g.addColorStop(1,'#f06292');x.fillStyle=g;x.fillRect(0,0,128,96);
+  x.fillStyle='#1b5e20';x.beginPath();x.arc(30,100,40,0,7);x.arc(100,104,36,0,7);x.fill();x.fillStyle='#ffeb3b';x.fillRect(58,56,12,12);x.fillStyle='#000';x.fillRect(61,59,2,2);x.fillRect(65,59,2,2);x.fillRect(61,64,6,1);
+  x.fillStyle='#fff';x.font='bold 13px monospace';x.textAlign='center';x.fillText('IT WORKS!',64,30);x.font='7px monospace';x.fillText('PRESS START',64,44)}
+function boot(){$('led').className='led'+(on?' on':'');if(!on)return blank();if(!ins){blank();x.fillStyle='#888';x.font='8px monospace';x.textAlign='center';return x.fillText('NO SIGNAL',64,50)}
+  if(blown>=900)return work(),pass('It works! (Blowing on it never actually helped.)');
+  if(Math.random()<.08)return work(),pass('It just… worked. Suspiciously lucky.');
+  glitch();say(['Hmm.','That is not how it looked yesterday.','Have you tried turning it off and on again?','Nope.'][Math.random()*4|0])}
+$('pw').onclick=()=>{if(done)return;on^=1;boot()};
+$('rs').onclick=()=>{if(done||!on)return;boot()};
+$('ej').onclick=cg.onclick=()=>{if(done)return;ins^=1;cg.classList.toggle('out',!ins);on=0;boot();if(!ins)listen()};
+async function listen(){if(stream)return;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{return}
+  ac=new AudioContext();const a=ac.createAnalyser();a.fftSize=1024;ac.createMediaStreamSource(stream).connect(a);const d=new Float32Array(1024);let t0=performance.now();
+  (function tick(now){a.getFloatTimeDomainData(d);const dt=now-t0;t0=now;if(!ins&&Math.sqrt(d.reduce((s,v)=>s+v*v,0)/1024)>.08){blown+=dt;D.forEach(i=>i.style.opacity=Math.max(0,1-blown/900))}
+    if(!done)raf=requestAnimationFrame(tick)})(t0)}
+function stopMic(){cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());ac?.close()}
+blank();
+</script></body></html>

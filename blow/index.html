@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Blow</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:19px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.v{background:#4a90e2;color:#fff;border:0;border-radius:2px;padding:10px 20px;font-weight:bold;cursor:pointer}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.k{display:flex;justify-content:center;align-items:flex-end;gap:18px;height:130px;margin:10px 12px 0;padding-bottom:0;background:linear-gradient(transparent 75%,#f8bbd0 75%);border-radius:0 0 8px 8px}
+.k i{position:relative;width:12px;height:46px;margin-bottom:32px;background:repeating-linear-gradient(45deg,#fff 0 6px,#42a5f5 6px 12px);border-radius:2px}
+.k i::before{content:'';position:absolute;left:1px;bottom:48px;width:10px;height:18px;background:radial-gradient(#fff59d 20%,#ff9800 70%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fl .15s infinite alternate;transition:opacity .3s}
+.k i.out::before{opacity:0}.k i.out::after{content:'💨';position:absolute;left:-6px;bottom:50px;font-size:14px;animation:sm 1.2s forwards}
+@keyframes fl{to{transform:scaleY(1.15) skewX(4deg)}}@keyframes sm{to{transform:translateY(-30px);opacity:0}}
+.bar{height:6px;margin:8px 12px 0;background:#eee;border-radius:3px;overflow:hidden}#lv{height:100%;width:0;background:#4a90e2;transition:width .05s}
+</style></head><body>
+<div class="c"><div class="h">Prove you have lungs<b>Blow into your microphone to blow out the candles.</b></div>
+<div class="k" id="k"><i></i><i></i><i></i><i></i><i></i></div><div class="bar"><div id="lv"></div></div>
+<div class="m" id="m"></div><div class="f"><small>notCAPTCHA</small><button class="v" id="v">START</button></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;$('v').disabled=1;stop();parent!==window&&parent.postMessage({notCaptcha:'blow',human:true},'*')};
+const C=[...document.querySelectorAll('.k i')];let lit=C.length,stream,ctx,raf,hold=0,puffs=0,fb=0;
+const out=()=>{C[--lit].classList.add('out');if(!lit)pass(fb?'Very convincing puffing. Make a wish.':'Happy birthday, human. Make a wish.')};
+function stop(){cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());ctx?.close();$('lv').style.width=0}
+$('v').onclick=async()=>{
+  if(fb){if(++puffs%6==0)out();say('puff '.repeat(puffs%6||6).trim());return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch{fb=1;$('v').textContent='PUFF';return say("No microphone? Click PUFF very rapidly. We'll know if you're faking.")}
+  ctx=new AudioContext();const a=ctx.createAnalyser();a.fftSize=1024;ctx.createMediaStreamSource(stream).connect(a);const d=new Float32Array(a.fftSize);
+  $('v').disabled=1;$('v').textContent='BLOW';say('Listening… big breath.');let t0=performance.now();
+  (function tick(now){a.getFloatTimeDomainData(d);const rms=Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length);$('lv').style.width=Math.min(100,rms*400)+'%';
+    const dt=now-t0;t0=now;if(rms>.08){hold+=dt;if(hold>450){hold=0;out()}}else hold=Math.max(0,hold-dt/2);
+    if(lit)raf=requestAnimationFrame(tick)})(t0)};
+</script></body></html>

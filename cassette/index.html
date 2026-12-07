@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>notCAPTCHA: Rewind</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px/1.4 Roboto,Arial,sans-serif;color:#222}
+.c{width:320px;border:1px solid #ccc;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002}
+.h{background:#4a90e2;color:#fff;padding:14px 16px}.h b{display:block;font-size:19px}
+.f{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #eee}.f small{color:#999}
+.m{min-height:1.4em;padding:6px 12px;color:#d93025}.ok{color:#188038}
+.cs{position:relative;width:280px;height:176px;margin:14px auto 10px;background:#2b2b2b;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><g transform='rotate(45 16 16)' stroke='%23333'><rect x='12' y='1' width='8' height='21' fill='%23fdd835'/><rect x='12' y='1' width='8' height='4' fill='%23f48fb1'/><polygon points='12,22 20,22 16,31' fill='%23ffe0b2'/><polygon points='14.7,28 17.3,28 16,31' fill='%23333'/></g></svg>") 5 27,grab;box-shadow:inset 0 0 0 3px #444}
+.lb{position:absolute;inset:12px 14px 50px;background:repeating-linear-gradient(#f3e5c0 0 14px,#e9d6a6 14px 15px);border-radius:4px;padding:2px 8px;font:bold 13px 'Comic Sans MS',cursive;color:#c62828}
+.wn{position:absolute;left:58px;top:56px;width:164px;height:52px;background:#111;border-radius:26px;box-shadow:inset 0 0 0 2px #555}
+.tp{position:absolute;left:100px;top:66px;width:80px;height:32px;background:#5d4037;border-radius:3px}
+.r{position:absolute;top:61px;width:42px;height:42px;border-radius:50%;background:radial-gradient(#fff 0 5px,transparent 6px),repeating-conic-gradient(#eee 0 20deg,#777 20deg 60deg)}
+#r1{left:66px}#r2{left:172px}
+.bt{position:absolute;left:30px;right:30px;bottom:6px;height:30px;background:#3a3a3a;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.sp .tp{background:none}.sp::after{content:'〰〰〰〰';position:absolute;left:84px;bottom:-16px;color:#6d4c41;font-size:22px}
+#ct{font:bold 18px monospace;background:#111;color:#7cfc00;padding:2px 8px;border-radius:3px}
+</style></head><body>
+<div class="c"><div class="h"><b>Rewind the Tape</b>Don't let it spill.</div>
+<div class="cs" id="cs"><div class="lb">MIX ★ SIDE A</div><div class="wn"></div><div class="tp"></div><div class="r" id="r1"></div><div class="r" id="r2"></div><div class="bt"></div></div>
+<div class="m" id="m"></div><div class="f"><small>notCAPTCHA</small><span id="ct">090</span></div></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>{$('m').className='m';$('m').textContent=t},
+pass=t=>{$('m').className='m ok';$('m').textContent='✔ '+t;parent!==window&&parent.postMessage({notCaptcha:'cassette',human:true},'*')};
+const cs=$('cs');let n=90,down=0,last,rot=0,spun=0,hist=[],lock=0,ff=0;
+const ang=e=>{const r=cs.getBoundingClientRect();return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2)};
+const show=()=>{$('ct').textContent=String(Math.ceil(n)).padStart(3,'0');$('r1').style.transform=$('r2').style.transform=`rotate(${rot}rad)`};
+cs.onpointerdown=e=>{e.preventDefault();if(n<=0||lock)return;down=1;cs.setPointerCapture(e.pointerId);last=ang(e);hist=[]};
+cs.onpointerup=cs.onpointercancel=()=>down=0;
+cs.onpointermove=e=>{if(!down)return;const a=ang(e);let d=a-last;d-=2*Math.PI*Math.round(d/(2*Math.PI));last=a;
+  rot+=d;spun+=Math.abs(d);const t=performance.now();hist.push([t,spun]);while(t-hist[0][0]>300)hist.shift();
+  if(hist.length>3&&(spun-hist[0][1])/(t-hist[0][0])*1000/(2*Math.PI)>3)return spill();
+  if(d>0&&!ff){ff=1;say("Wrong way. That's fast-forward.")}
+  n=Math.max(0,Math.min(999,n+d*5/Math.PI));show();
+  if(n<=0){down=0;pass('Rewound. Be kind. Human verified.')}};
+function spill(){down=0;lock=1;cs.classList.add('sp');n=Math.min(999,n+25);show();say('Too fast! The tape spilled. Winding it back in…');
+  setTimeout(()=>{lock=0;cs.classList.remove('sp');say('')},1800)}
+</script></body></html>
